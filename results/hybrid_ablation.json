@@ -1,0 +1,1706 @@
+{
+  "0.2": {
+    "method": "hybrid_0.2",
+    "precision": 0.9,
+    "recall": 0.5625,
+    "accuracy": 0.75,
+    "f1": 0.6923076923076923,
+    "n_cases": 32,
+    "raw_results": [
+      {
+        "id": 1,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 1,
+          "label": "plagiarized",
+          "transformation": "variable_renaming",
+          "query_code": "def calc_distance(p1, p2):\n    return (((p1[0] - p2[0]) ** 2) + ((p1[1] - p2[1]) ** 2)) ** 0.5",
+          "source_file": "ant_colony_tsp.py",
+          "description": "Variable names changed from city1/city2 to p1/p2"
+        }
+      },
+      {
+        "id": 2,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 2,
+          "label": "plagiarized",
+          "transformation": "comment_removal_and_renaming",
+          "query_code": "def si(p, rate, days):\n    if days <= 0:\n        raise ValueError(\"days must be > 0\")\n    if rate < 0:\n        raise ValueError(\"rate must be >= 0\")\n    if p <= 0:\n        raise ValueError(\"p must be > 0\")\n    return p * rate * days",
+          "source_file": "financial_calculations.py",
+          "description": "Removed docstrings, renamed parameters, kept logic identical"
+        }
+      },
+      {
+        "id": 3,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 3,
+          "label": "plagiarized",
+          "transformation": "minor_refactoring",
+          "query_code": "def depth_first_search(graph, start):\n    visited = {start}\n    stack = [start]\n    print(start)\n    while stack:\n        found = False\n        for node in graph[stack[-1]]:\n            if node not in visited:\n                stack.append(node)\n                visited.add(node)\n                found = True\n                print(node)\n                break\n        if not found:\n            stack.pop()",
+          "source_file": "graph_algorithms.py",
+          "description": "Renamed variables (vis->visited, _s->stack, flag->found, i->node)"
+        }
+      },
+      {
+        "id": 4,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 4,
+          "label": "plagiarized",
+          "transformation": "structure_reordering",
+          "query_code": "def wage_calculation(hrs, rate, threshold=40):\n    assert isinstance(hrs, (float, int)), \"hrs must be numeric\"\n    assert isinstance(rate, (float, int)), \"rate must be numeric\"\n    assert isinstance(threshold, (float, int)), \"threshold must be numeric\"\n    \n    base_pay = hrs * rate\n    overtime_hrs = max(0, hrs - threshold)\n    overtime_pay = overtime_hrs * rate / 2\n    return base_pay + overtime_pay",
+          "source_file": "pay_calculator.py",
+          "description": "Reordered parameter names, changed variable names, kept calculation logic"
+        }
+      },
+      {
+        "id": 5,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 5,
+          "label": "plagiarized",
+          "transformation": "whitespace_and_formatting",
+          "query_code": "def find_isolated(g):\n    result=[]\n    for n in g:\n        if not g[n]:result.append(n)\n    return result",
+          "source_file": "graph_algorithms.py",
+          "description": "Compressed formatting, removed whitespace, shortened names"
+        }
+      },
+      {
+        "id": 6,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 6,
+          "label": "plagiarized",
+          "transformation": "loop_style_change",
+          "query_code": "def breadth_first_search(graph, start_node):\n    visited_set = {start_node}\n    queue = deque([start_node])\n    print(start_node)\n    while len(queue) > 0:\n        current = queue.popleft()\n        for neighbor in graph[current]:\n            if neighbor not in visited_set:\n                visited_set.add(neighbor)\n                queue.append(neighbor)\n                print(neighbor)",
+          "source_file": "graph_algorithms.py",
+          "description": "Changed while condition style, renamed variables (u->current, v->neighbor)"
+        }
+      },
+      {
+        "id": 7,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 7,
+          "label": "plagiarized",
+          "transformation": "combined_transformations",
+          "query_code": "def compound_calc(principal_amt, annual_rate, periods):\n    if periods <= 0:\n        raise ValueError(\"periods must be > 0\")\n    if annual_rate < 0:\n        raise ValueError(\"annual_rate must be >= 0\")\n    if principal_amt <= 0:\n        raise ValueError(\"principal_amt must be > 0\")\n    return principal_amt * ((1 + annual_rate) ** periods - 1)",
+          "source_file": "financial_calculations.py",
+          "description": "Multiple transformations: renamed all parameters, removed docstring, simplified"
+        }
+      },
+      {
+        "id": 8,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 8,
+          "label": "plagiarized",
+          "transformation": "class_method_extraction",
+          "query_code": "def make_disjoint_set(parent_dict, rank_dict, element):\n    if element in parent_dict:\n        return find_set(parent_dict, element)\n    parent_dict[element] = element\n    rank_dict[element] = 0\n    return element\n\ndef find_set(parent_dict, element):\n    if element not in parent_dict:\n        return make_disjoint_set(parent_dict, {}, element)\n    if element != parent_dict[element]:\n        parent_dict[element] = find_set(parent_dict, parent_dict[element])\n    return parent_dict[element]",
+          "source_file": "graph_mst.py",
+          "description": "Extracted UnionFind class methods as standalone functions"
+        }
+      },
+      {
+        "id": 9,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 9,
+          "label": "plagiarized",
+          "transformation": "constant_inlining",
+          "query_code": "class SnakeGame:\n    def __init__(self):\n        self.segments = []\n        self.create_snake()\n        self.head = self.segments[0]\n\n    def create_snake(self):\n        for pos in [(0, 0), (-20, 0), (-40, 0)]:\n            self.add_segment(pos)\n        \n    def add_segment(self, position):\n        seg = Turtle(shape='square')\n        seg.color('white')\n        seg.penup()\n        seg.goto(position)\n        self.segments.append(seg)",
+          "source_file": "snake_game.py",
+          "description": "Inlined STARTING_POSITION constant, renamed all_turtles to segments"
+        }
+      },
+      {
+        "id": 10,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 10,
+          "label": "plagiarized",
+          "transformation": "exception_message_change",
+          "query_code": "def apr_calc(principal, rate, years):\n    if years <= 0:\n        raise ValueError(\"years parameter must be positive\")\n    if rate < 0:\n        raise ValueError(\"rate parameter cannot be negative\")\n    if principal <= 0:\n        raise ValueError(\"principal parameter must be positive\")\n    return compound_interest(principal, rate / 365, years * 365)",
+          "source_file": "financial_calculations.py",
+          "description": "Changed exception messages, renamed parameters, kept logic"
+        }
+      },
+      {
+        "id": 11,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 11,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def calculate_fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return calculate_fibonacci(n-1) + calculate_fibonacci(n-2)",
+          "source_file": "none",
+          "description": "Completely different algorithm - recursive fibonacci"
+        }
+      },
+      {
+        "id": 12,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 12,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def bubble_sort(arr):\n    n = len(arr)\n    for i in range(n):\n        swapped = False\n        for j in range(0, n-i-1):\n            if arr[j] > arr[j+1]:\n                arr[j], arr[j+1] = arr[j+1], arr[j]\n                swapped = True\n        if not swapped:\n            break\n    return arr",
+          "source_file": "none",
+          "description": "Different algorithm - bubble sort (not in reference corpus)"
+        }
+      },
+      {
+        "id": 13,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 13,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def binary_search(arr, target):\n    left, right = 0, len(arr) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1",
+          "source_file": "none",
+          "description": "Different algorithm - binary search (not in reference corpus)"
+        }
+      },
+      {
+        "id": 14,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 14,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "class Stack:\n    def __init__(self):\n        self.items = []\n    \n    def push(self, item):\n        self.items.append(item)\n    \n    def pop(self):\n        if not self.is_empty():\n            return self.items.pop()\n        return None\n    \n    def is_empty(self):\n        return len(self.items) == 0",
+          "source_file": "none",
+          "description": "Different data structure - stack implementation"
+        }
+      },
+      {
+        "id": 15,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 15,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def merge_sort(arr):\n    if len(arr) <= 1:\n        return arr\n    mid = len(arr) // 2\n    left = merge_sort(arr[:mid])\n    right = merge_sort(arr[mid:])\n    return merge(left, right)\n\ndef merge(left, right):\n    result = []\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            result.append(left[i])\n            i += 1\n        else:\n            result.append(right[j])\n            j += 1\n    result.extend(left[i:])\n    result.extend(right[j:])\n    return result",
+          "source_file": "none",
+          "description": "Different sorting algorithm - merge sort"
+        }
+      },
+      {
+        "id": 16,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 16,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def calculate_median(numbers):\n    sorted_nums = sorted(numbers)\n    n = len(sorted_nums)\n    if n % 2 == 0:\n        return (sorted_nums[n//2 - 1] + sorted_nums[n//2]) / 2\n    else:\n        return sorted_nums[n//2]",
+          "source_file": "none",
+          "description": "Different statistical function - median calculation"
+        }
+      },
+      {
+        "id": 17,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 17,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "class LinkedListNode:\n    def __init__(self, data):\n        self.data = data\n        self.next = None\n\nclass LinkedList:\n    def __init__(self):\n        self.head = None\n    \n    def insert_at_beginning(self, data):\n        new_node = LinkedListNode(data)\n        new_node.next = self.head\n        self.head = new_node",
+          "source_file": "none",
+          "description": "Different data structure - linked list"
+        }
+      },
+      {
+        "id": 18,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 18,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def matrix_multiply(A, B):\n    rows_A, cols_A = len(A), len(A[0])\n    rows_B, cols_B = len(B), len(B[0])\n    if cols_A != rows_B:\n        return None\n    result = [[0 for _ in range(cols_B)] for _ in range(rows_A)]\n    for i in range(rows_A):\n        for j in range(cols_B):\n            for k in range(cols_A):\n                result[i][j] += A[i][k] * B[k][j]\n    return result",
+          "source_file": "none",
+          "description": "Different mathematical operation - matrix multiplication"
+        }
+      },
+      {
+        "id": 19,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 19,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def is_palindrome(s):\n    cleaned = ''.join(c.lower() for c in s if c.isalnum())\n    return cleaned == cleaned[::-1]",
+          "source_file": "none",
+          "description": "Different string algorithm - palindrome check"
+        }
+      },
+      {
+        "id": 20,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 20,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def prime_factors(n):\n    factors = []\n    d = 2\n    while d * d <= n:\n        while n % d == 0:\n            factors.append(d)\n            n //= d\n        d += 1\n    if n > 1:\n        factors.append(n)\n    return factors",
+          "source_file": "none",
+          "description": "Different mathematical algorithm - prime factorization"
+        }
+      },
+      {
+        "id": 21,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 21,
+          "label": "plagiarized",
+          "transformation": "data_structure_change",
+          "query_code": "from collections import deque\n\ndef bfs_search(adj_list, start):\n    seen = set([start])\n    q = deque()\n    q.append(start)\n    print(start)\n    while q:\n        node = q.popleft()\n        for adjacent in adj_list[node]:\n            if adjacent not in seen:\n                seen.add(adjacent)\n                q.append(adjacent)\n                print(adjacent)",
+          "source_file": "graph_algorithms.py",
+          "description": "Changed variable names and formatting, same BFS logic"
+        }
+      },
+      {
+        "id": 22,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 22,
+          "label": "plagiarized",
+          "transformation": "error_handling_modification",
+          "query_code": "def simple_int_calc(p, rate, days):\n    if not (days > 0):\n        raise ValueError(\"days_between_payments must be > 0\")\n    if not (rate >= 0):\n        raise ValueError(\"daily_interest_rate must be >= 0\")\n    if not (p > 0):\n        raise ValueError(\"principal must be > 0\")\n    result = p * rate * days\n    return result",
+          "source_file": "financial_calculations.py",
+          "description": "Changed condition style, added intermediate variable"
+        }
+      },
+      {
+        "id": 23,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 23,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    pivot = arr[len(arr) // 2]\n    left = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n    return quicksort(left) + middle + quicksort(right)",
+          "source_file": "none",
+          "description": "Different sorting algorithm - quicksort"
+        }
+      },
+      {
+        "id": 24,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 24,
+          "label": "plagiarized",
+          "transformation": "function_decomposition",
+          "query_code": "def compute_euclidean_distance(point_a, point_b):\n    x_diff = point_a[0] - point_b[0]\n    y_diff = point_a[1] - point_b[1]\n    squared_sum = (x_diff ** 2) + (y_diff ** 2)\n    return squared_sum ** 0.5",
+          "source_file": "ant_colony_tsp.py",
+          "description": "Broke down distance calculation into steps"
+        }
+      },
+      {
+        "id": 25,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 25,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def longest_common_subsequence(str1, str2):\n    m, n = len(str1), len(str2)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if str1[i-1] == str2[j-1]:\n                dp[i][j] = dp[i-1][j-1] + 1\n            else:\n                dp[i][j] = max(dp[i-1][j], dp[i][j-1])\n    return dp[m][n]",
+          "source_file": "none",
+          "description": "Different algorithm - LCS dynamic programming"
+        }
+      },
+      {
+        "id": 26,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 26,
+          "label": "plagiarized",
+          "transformation": "logic_inversion",
+          "query_code": "def locate_isolated_nodes(graph_dict):\n    isolated_list = []\n    for vertex in graph_dict:\n        if len(graph_dict[vertex]) == 0:\n            isolated_list.append(vertex)\n    return isolated_list",
+          "source_file": "graph_algorithms.py",
+          "description": "Changed condition from 'not graph[node]' to 'len == 0'"
+        }
+      },
+      {
+        "id": 27,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 27,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def knapsack_01(weights, values, capacity):\n    n = len(weights)\n    dp = [[0 for _ in range(capacity + 1)] for _ in range(n + 1)]\n    for i in range(1, n + 1):\n        for w in range(1, capacity + 1):\n            if weights[i-1] <= w:\n                dp[i][w] = max(values[i-1] + dp[i-1][w-weights[i-1]], dp[i-1][w])\n            else:\n                dp[i][w] = dp[i-1][w]\n    return dp[n][capacity]",
+          "source_file": "none",
+          "description": "Different algorithm - 0/1 knapsack problem"
+        }
+      },
+      {
+        "id": 28,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 28,
+          "label": "plagiarized",
+          "transformation": "return_style_change",
+          "query_code": "def calc_compound_interest(principal, annual_rate, periods):\n    if periods <= 0:\n        raise ValueError(\"number_of_compounding_periods must be > 0\")\n    if annual_rate < 0:\n        raise ValueError(\"nominal_annual_interest_rate_percentage must be >= 0\")\n    if principal <= 0:\n        raise ValueError(\"principal must be > 0\")\n    interest = principal * ((1 + annual_rate) ** periods - 1)\n    return interest",
+          "source_file": "financial_calculations.py",
+          "description": "Added intermediate variable before return"
+        }
+      },
+      {
+        "id": 29,
+        "expected": 0,
+        "pred": 1,
+        "meta": {
+          "id": 29,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def dijkstra_shortest_path(graph, start):\n    import heapq\n    distances = {node: float('inf') for node in graph}\n    distances[start] = 0\n    pq = [(0, start)]\n    \n    while pq:\n        current_dist, current = heapq.heappop(pq)\n        if current_dist > distances[current]:\n            continue\n        for neighbor, weight in graph[current]:\n            distance = current_dist + weight\n            if distance < distances[neighbor]:\n                distances[neighbor] = distance\n                heapq.heappush(pq, (distance, neighbor))\n    return distances",
+          "source_file": "none",
+          "description": "Different shortest path implementation using heap"
+        }
+      },
+      {
+        "id": 30,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 30,
+          "label": "plagiarized",
+          "transformation": "comprehension_to_loop",
+          "query_code": "def get_isolated_nodes(g):\n    result = []\n    for node_key in g:\n        if not g[node_key]:\n            result.append(node_key)\n    return result",
+          "source_file": "graph_algorithms.py",
+          "description": "Same logic as find_isolated_nodes, slight naming change"
+        }
+      },
+      {
+        "id": 31,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 31,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def count_inversions(arr):\n    if len(arr) <= 1:\n        return arr, 0\n    mid = len(arr) // 2\n    left, left_inv = count_inversions(arr[:mid])\n    right, right_inv = count_inversions(arr[mid:])\n    merged, split_inv = merge_and_count(left, right)\n    return merged, left_inv + right_inv + split_inv\n\ndef merge_and_count(left, right):\n    result, inversions = [], 0\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            result.append(left[i])\n            i += 1\n        else:\n            result.append(right[j])\n            inversions += len(left) - i\n            j += 1\n    result.extend(left[i:])\n    result.extend(right[j:])\n    return result, inversions",
+          "source_file": "none",
+          "description": "Different algorithm - counting inversions"
+        }
+      },
+      {
+        "id": 32,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 32,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def levenshtein_distance(s1, s2):\n    m, n = len(s1), len(s2)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m + 1):\n        dp[i][0] = i\n    for j in range(n + 1):\n        dp[0][j] = j\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if s1[i-1] == s2[j-1]:\n                dp[i][j] = dp[i-1][j-1]\n            else:\n                dp[i][j] = 1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])\n    return dp[m][n]",
+          "source_file": "none",
+          "description": "Different algorithm - edit distance"
+        }
+      }
+    ]
+  },
+  "0.4": {
+    "method": "hybrid_0.4",
+    "precision": 0.7777777777777778,
+    "recall": 0.4375,
+    "accuracy": 0.65625,
+    "f1": 0.56,
+    "n_cases": 32,
+    "raw_results": [
+      {
+        "id": 1,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 1,
+          "label": "plagiarized",
+          "transformation": "variable_renaming",
+          "query_code": "def calc_distance(p1, p2):\n    return (((p1[0] - p2[0]) ** 2) + ((p1[1] - p2[1]) ** 2)) ** 0.5",
+          "source_file": "ant_colony_tsp.py",
+          "description": "Variable names changed from city1/city2 to p1/p2"
+        }
+      },
+      {
+        "id": 2,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 2,
+          "label": "plagiarized",
+          "transformation": "comment_removal_and_renaming",
+          "query_code": "def si(p, rate, days):\n    if days <= 0:\n        raise ValueError(\"days must be > 0\")\n    if rate < 0:\n        raise ValueError(\"rate must be >= 0\")\n    if p <= 0:\n        raise ValueError(\"p must be > 0\")\n    return p * rate * days",
+          "source_file": "financial_calculations.py",
+          "description": "Removed docstrings, renamed parameters, kept logic identical"
+        }
+      },
+      {
+        "id": 3,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 3,
+          "label": "plagiarized",
+          "transformation": "minor_refactoring",
+          "query_code": "def depth_first_search(graph, start):\n    visited = {start}\n    stack = [start]\n    print(start)\n    while stack:\n        found = False\n        for node in graph[stack[-1]]:\n            if node not in visited:\n                stack.append(node)\n                visited.add(node)\n                found = True\n                print(node)\n                break\n        if not found:\n            stack.pop()",
+          "source_file": "graph_algorithms.py",
+          "description": "Renamed variables (vis->visited, _s->stack, flag->found, i->node)"
+        }
+      },
+      {
+        "id": 4,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 4,
+          "label": "plagiarized",
+          "transformation": "structure_reordering",
+          "query_code": "def wage_calculation(hrs, rate, threshold=40):\n    assert isinstance(hrs, (float, int)), \"hrs must be numeric\"\n    assert isinstance(rate, (float, int)), \"rate must be numeric\"\n    assert isinstance(threshold, (float, int)), \"threshold must be numeric\"\n    \n    base_pay = hrs * rate\n    overtime_hrs = max(0, hrs - threshold)\n    overtime_pay = overtime_hrs * rate / 2\n    return base_pay + overtime_pay",
+          "source_file": "pay_calculator.py",
+          "description": "Reordered parameter names, changed variable names, kept calculation logic"
+        }
+      },
+      {
+        "id": 5,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 5,
+          "label": "plagiarized",
+          "transformation": "whitespace_and_formatting",
+          "query_code": "def find_isolated(g):\n    result=[]\n    for n in g:\n        if not g[n]:result.append(n)\n    return result",
+          "source_file": "graph_algorithms.py",
+          "description": "Compressed formatting, removed whitespace, shortened names"
+        }
+      },
+      {
+        "id": 6,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 6,
+          "label": "plagiarized",
+          "transformation": "loop_style_change",
+          "query_code": "def breadth_first_search(graph, start_node):\n    visited_set = {start_node}\n    queue = deque([start_node])\n    print(start_node)\n    while len(queue) > 0:\n        current = queue.popleft()\n        for neighbor in graph[current]:\n            if neighbor not in visited_set:\n                visited_set.add(neighbor)\n                queue.append(neighbor)\n                print(neighbor)",
+          "source_file": "graph_algorithms.py",
+          "description": "Changed while condition style, renamed variables (u->current, v->neighbor)"
+        }
+      },
+      {
+        "id": 7,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 7,
+          "label": "plagiarized",
+          "transformation": "combined_transformations",
+          "query_code": "def compound_calc(principal_amt, annual_rate, periods):\n    if periods <= 0:\n        raise ValueError(\"periods must be > 0\")\n    if annual_rate < 0:\n        raise ValueError(\"annual_rate must be >= 0\")\n    if principal_amt <= 0:\n        raise ValueError(\"principal_amt must be > 0\")\n    return principal_amt * ((1 + annual_rate) ** periods - 1)",
+          "source_file": "financial_calculations.py",
+          "description": "Multiple transformations: renamed all parameters, removed docstring, simplified"
+        }
+      },
+      {
+        "id": 8,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 8,
+          "label": "plagiarized",
+          "transformation": "class_method_extraction",
+          "query_code": "def make_disjoint_set(parent_dict, rank_dict, element):\n    if element in parent_dict:\n        return find_set(parent_dict, element)\n    parent_dict[element] = element\n    rank_dict[element] = 0\n    return element\n\ndef find_set(parent_dict, element):\n    if element not in parent_dict:\n        return make_disjoint_set(parent_dict, {}, element)\n    if element != parent_dict[element]:\n        parent_dict[element] = find_set(parent_dict, parent_dict[element])\n    return parent_dict[element]",
+          "source_file": "graph_mst.py",
+          "description": "Extracted UnionFind class methods as standalone functions"
+        }
+      },
+      {
+        "id": 9,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 9,
+          "label": "plagiarized",
+          "transformation": "constant_inlining",
+          "query_code": "class SnakeGame:\n    def __init__(self):\n        self.segments = []\n        self.create_snake()\n        self.head = self.segments[0]\n\n    def create_snake(self):\n        for pos in [(0, 0), (-20, 0), (-40, 0)]:\n            self.add_segment(pos)\n        \n    def add_segment(self, position):\n        seg = Turtle(shape='square')\n        seg.color('white')\n        seg.penup()\n        seg.goto(position)\n        self.segments.append(seg)",
+          "source_file": "snake_game.py",
+          "description": "Inlined STARTING_POSITION constant, renamed all_turtles to segments"
+        }
+      },
+      {
+        "id": 10,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 10,
+          "label": "plagiarized",
+          "transformation": "exception_message_change",
+          "query_code": "def apr_calc(principal, rate, years):\n    if years <= 0:\n        raise ValueError(\"years parameter must be positive\")\n    if rate < 0:\n        raise ValueError(\"rate parameter cannot be negative\")\n    if principal <= 0:\n        raise ValueError(\"principal parameter must be positive\")\n    return compound_interest(principal, rate / 365, years * 365)",
+          "source_file": "financial_calculations.py",
+          "description": "Changed exception messages, renamed parameters, kept logic"
+        }
+      },
+      {
+        "id": 11,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 11,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def calculate_fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return calculate_fibonacci(n-1) + calculate_fibonacci(n-2)",
+          "source_file": "none",
+          "description": "Completely different algorithm - recursive fibonacci"
+        }
+      },
+      {
+        "id": 12,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 12,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def bubble_sort(arr):\n    n = len(arr)\n    for i in range(n):\n        swapped = False\n        for j in range(0, n-i-1):\n            if arr[j] > arr[j+1]:\n                arr[j], arr[j+1] = arr[j+1], arr[j]\n                swapped = True\n        if not swapped:\n            break\n    return arr",
+          "source_file": "none",
+          "description": "Different algorithm - bubble sort (not in reference corpus)"
+        }
+      },
+      {
+        "id": 13,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 13,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def binary_search(arr, target):\n    left, right = 0, len(arr) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1",
+          "source_file": "none",
+          "description": "Different algorithm - binary search (not in reference corpus)"
+        }
+      },
+      {
+        "id": 14,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 14,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "class Stack:\n    def __init__(self):\n        self.items = []\n    \n    def push(self, item):\n        self.items.append(item)\n    \n    def pop(self):\n        if not self.is_empty():\n            return self.items.pop()\n        return None\n    \n    def is_empty(self):\n        return len(self.items) == 0",
+          "source_file": "none",
+          "description": "Different data structure - stack implementation"
+        }
+      },
+      {
+        "id": 15,
+        "expected": 0,
+        "pred": 1,
+        "meta": {
+          "id": 15,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def merge_sort(arr):\n    if len(arr) <= 1:\n        return arr\n    mid = len(arr) // 2\n    left = merge_sort(arr[:mid])\n    right = merge_sort(arr[mid:])\n    return merge(left, right)\n\ndef merge(left, right):\n    result = []\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            result.append(left[i])\n            i += 1\n        else:\n            result.append(right[j])\n            j += 1\n    result.extend(left[i:])\n    result.extend(right[j:])\n    return result",
+          "source_file": "none",
+          "description": "Different sorting algorithm - merge sort"
+        }
+      },
+      {
+        "id": 16,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 16,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def calculate_median(numbers):\n    sorted_nums = sorted(numbers)\n    n = len(sorted_nums)\n    if n % 2 == 0:\n        return (sorted_nums[n//2 - 1] + sorted_nums[n//2]) / 2\n    else:\n        return sorted_nums[n//2]",
+          "source_file": "none",
+          "description": "Different statistical function - median calculation"
+        }
+      },
+      {
+        "id": 17,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 17,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "class LinkedListNode:\n    def __init__(self, data):\n        self.data = data\n        self.next = None\n\nclass LinkedList:\n    def __init__(self):\n        self.head = None\n    \n    def insert_at_beginning(self, data):\n        new_node = LinkedListNode(data)\n        new_node.next = self.head\n        self.head = new_node",
+          "source_file": "none",
+          "description": "Different data structure - linked list"
+        }
+      },
+      {
+        "id": 18,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 18,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def matrix_multiply(A, B):\n    rows_A, cols_A = len(A), len(A[0])\n    rows_B, cols_B = len(B), len(B[0])\n    if cols_A != rows_B:\n        return None\n    result = [[0 for _ in range(cols_B)] for _ in range(rows_A)]\n    for i in range(rows_A):\n        for j in range(cols_B):\n            for k in range(cols_A):\n                result[i][j] += A[i][k] * B[k][j]\n    return result",
+          "source_file": "none",
+          "description": "Different mathematical operation - matrix multiplication"
+        }
+      },
+      {
+        "id": 19,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 19,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def is_palindrome(s):\n    cleaned = ''.join(c.lower() for c in s if c.isalnum())\n    return cleaned == cleaned[::-1]",
+          "source_file": "none",
+          "description": "Different string algorithm - palindrome check"
+        }
+      },
+      {
+        "id": 20,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 20,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def prime_factors(n):\n    factors = []\n    d = 2\n    while d * d <= n:\n        while n % d == 0:\n            factors.append(d)\n            n //= d\n        d += 1\n    if n > 1:\n        factors.append(n)\n    return factors",
+          "source_file": "none",
+          "description": "Different mathematical algorithm - prime factorization"
+        }
+      },
+      {
+        "id": 21,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 21,
+          "label": "plagiarized",
+          "transformation": "data_structure_change",
+          "query_code": "from collections import deque\n\ndef bfs_search(adj_list, start):\n    seen = set([start])\n    q = deque()\n    q.append(start)\n    print(start)\n    while q:\n        node = q.popleft()\n        for adjacent in adj_list[node]:\n            if adjacent not in seen:\n                seen.add(adjacent)\n                q.append(adjacent)\n                print(adjacent)",
+          "source_file": "graph_algorithms.py",
+          "description": "Changed variable names and formatting, same BFS logic"
+        }
+      },
+      {
+        "id": 22,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 22,
+          "label": "plagiarized",
+          "transformation": "error_handling_modification",
+          "query_code": "def simple_int_calc(p, rate, days):\n    if not (days > 0):\n        raise ValueError(\"days_between_payments must be > 0\")\n    if not (rate >= 0):\n        raise ValueError(\"daily_interest_rate must be >= 0\")\n    if not (p > 0):\n        raise ValueError(\"principal must be > 0\")\n    result = p * rate * days\n    return result",
+          "source_file": "financial_calculations.py",
+          "description": "Changed condition style, added intermediate variable"
+        }
+      },
+      {
+        "id": 23,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 23,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    pivot = arr[len(arr) // 2]\n    left = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n    return quicksort(left) + middle + quicksort(right)",
+          "source_file": "none",
+          "description": "Different sorting algorithm - quicksort"
+        }
+      },
+      {
+        "id": 24,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 24,
+          "label": "plagiarized",
+          "transformation": "function_decomposition",
+          "query_code": "def compute_euclidean_distance(point_a, point_b):\n    x_diff = point_a[0] - point_b[0]\n    y_diff = point_a[1] - point_b[1]\n    squared_sum = (x_diff ** 2) + (y_diff ** 2)\n    return squared_sum ** 0.5",
+          "source_file": "ant_colony_tsp.py",
+          "description": "Broke down distance calculation into steps"
+        }
+      },
+      {
+        "id": 25,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 25,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def longest_common_subsequence(str1, str2):\n    m, n = len(str1), len(str2)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if str1[i-1] == str2[j-1]:\n                dp[i][j] = dp[i-1][j-1] + 1\n            else:\n                dp[i][j] = max(dp[i-1][j], dp[i][j-1])\n    return dp[m][n]",
+          "source_file": "none",
+          "description": "Different algorithm - LCS dynamic programming"
+        }
+      },
+      {
+        "id": 26,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 26,
+          "label": "plagiarized",
+          "transformation": "logic_inversion",
+          "query_code": "def locate_isolated_nodes(graph_dict):\n    isolated_list = []\n    for vertex in graph_dict:\n        if len(graph_dict[vertex]) == 0:\n            isolated_list.append(vertex)\n    return isolated_list",
+          "source_file": "graph_algorithms.py",
+          "description": "Changed condition from 'not graph[node]' to 'len == 0'"
+        }
+      },
+      {
+        "id": 27,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 27,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def knapsack_01(weights, values, capacity):\n    n = len(weights)\n    dp = [[0 for _ in range(capacity + 1)] for _ in range(n + 1)]\n    for i in range(1, n + 1):\n        for w in range(1, capacity + 1):\n            if weights[i-1] <= w:\n                dp[i][w] = max(values[i-1] + dp[i-1][w-weights[i-1]], dp[i-1][w])\n            else:\n                dp[i][w] = dp[i-1][w]\n    return dp[n][capacity]",
+          "source_file": "none",
+          "description": "Different algorithm - 0/1 knapsack problem"
+        }
+      },
+      {
+        "id": 28,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 28,
+          "label": "plagiarized",
+          "transformation": "return_style_change",
+          "query_code": "def calc_compound_interest(principal, annual_rate, periods):\n    if periods <= 0:\n        raise ValueError(\"number_of_compounding_periods must be > 0\")\n    if annual_rate < 0:\n        raise ValueError(\"nominal_annual_interest_rate_percentage must be >= 0\")\n    if principal <= 0:\n        raise ValueError(\"principal must be > 0\")\n    interest = principal * ((1 + annual_rate) ** periods - 1)\n    return interest",
+          "source_file": "financial_calculations.py",
+          "description": "Added intermediate variable before return"
+        }
+      },
+      {
+        "id": 29,
+        "expected": 0,
+        "pred": 1,
+        "meta": {
+          "id": 29,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def dijkstra_shortest_path(graph, start):\n    import heapq\n    distances = {node: float('inf') for node in graph}\n    distances[start] = 0\n    pq = [(0, start)]\n    \n    while pq:\n        current_dist, current = heapq.heappop(pq)\n        if current_dist > distances[current]:\n            continue\n        for neighbor, weight in graph[current]:\n            distance = current_dist + weight\n            if distance < distances[neighbor]:\n                distances[neighbor] = distance\n                heapq.heappush(pq, (distance, neighbor))\n    return distances",
+          "source_file": "none",
+          "description": "Different shortest path implementation using heap"
+        }
+      },
+      {
+        "id": 30,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 30,
+          "label": "plagiarized",
+          "transformation": "comprehension_to_loop",
+          "query_code": "def get_isolated_nodes(g):\n    result = []\n    for node_key in g:\n        if not g[node_key]:\n            result.append(node_key)\n    return result",
+          "source_file": "graph_algorithms.py",
+          "description": "Same logic as find_isolated_nodes, slight naming change"
+        }
+      },
+      {
+        "id": 31,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 31,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def count_inversions(arr):\n    if len(arr) <= 1:\n        return arr, 0\n    mid = len(arr) // 2\n    left, left_inv = count_inversions(arr[:mid])\n    right, right_inv = count_inversions(arr[mid:])\n    merged, split_inv = merge_and_count(left, right)\n    return merged, left_inv + right_inv + split_inv\n\ndef merge_and_count(left, right):\n    result, inversions = [], 0\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            result.append(left[i])\n            i += 1\n        else:\n            result.append(right[j])\n            inversions += len(left) - i\n            j += 1\n    result.extend(left[i:])\n    result.extend(right[j:])\n    return result, inversions",
+          "source_file": "none",
+          "description": "Different algorithm - counting inversions"
+        }
+      },
+      {
+        "id": 32,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 32,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def levenshtein_distance(s1, s2):\n    m, n = len(s1), len(s2)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m + 1):\n        dp[i][0] = i\n    for j in range(n + 1):\n        dp[0][j] = j\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if s1[i-1] == s2[j-1]:\n                dp[i][j] = dp[i-1][j-1]\n            else:\n                dp[i][j] = 1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])\n    return dp[m][n]",
+          "source_file": "none",
+          "description": "Different algorithm - edit distance"
+        }
+      }
+    ]
+  },
+  "0.6": {
+    "method": "hybrid_0.6",
+    "precision": 0.8571428571428571,
+    "recall": 0.375,
+    "accuracy": 0.65625,
+    "f1": 0.5217391304347826,
+    "n_cases": 32,
+    "raw_results": [
+      {
+        "id": 1,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 1,
+          "label": "plagiarized",
+          "transformation": "variable_renaming",
+          "query_code": "def calc_distance(p1, p2):\n    return (((p1[0] - p2[0]) ** 2) + ((p1[1] - p2[1]) ** 2)) ** 0.5",
+          "source_file": "ant_colony_tsp.py",
+          "description": "Variable names changed from city1/city2 to p1/p2"
+        }
+      },
+      {
+        "id": 2,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 2,
+          "label": "plagiarized",
+          "transformation": "comment_removal_and_renaming",
+          "query_code": "def si(p, rate, days):\n    if days <= 0:\n        raise ValueError(\"days must be > 0\")\n    if rate < 0:\n        raise ValueError(\"rate must be >= 0\")\n    if p <= 0:\n        raise ValueError(\"p must be > 0\")\n    return p * rate * days",
+          "source_file": "financial_calculations.py",
+          "description": "Removed docstrings, renamed parameters, kept logic identical"
+        }
+      },
+      {
+        "id": 3,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 3,
+          "label": "plagiarized",
+          "transformation": "minor_refactoring",
+          "query_code": "def depth_first_search(graph, start):\n    visited = {start}\n    stack = [start]\n    print(start)\n    while stack:\n        found = False\n        for node in graph[stack[-1]]:\n            if node not in visited:\n                stack.append(node)\n                visited.add(node)\n                found = True\n                print(node)\n                break\n        if not found:\n            stack.pop()",
+          "source_file": "graph_algorithms.py",
+          "description": "Renamed variables (vis->visited, _s->stack, flag->found, i->node)"
+        }
+      },
+      {
+        "id": 4,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 4,
+          "label": "plagiarized",
+          "transformation": "structure_reordering",
+          "query_code": "def wage_calculation(hrs, rate, threshold=40):\n    assert isinstance(hrs, (float, int)), \"hrs must be numeric\"\n    assert isinstance(rate, (float, int)), \"rate must be numeric\"\n    assert isinstance(threshold, (float, int)), \"threshold must be numeric\"\n    \n    base_pay = hrs * rate\n    overtime_hrs = max(0, hrs - threshold)\n    overtime_pay = overtime_hrs * rate / 2\n    return base_pay + overtime_pay",
+          "source_file": "pay_calculator.py",
+          "description": "Reordered parameter names, changed variable names, kept calculation logic"
+        }
+      },
+      {
+        "id": 5,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 5,
+          "label": "plagiarized",
+          "transformation": "whitespace_and_formatting",
+          "query_code": "def find_isolated(g):\n    result=[]\n    for n in g:\n        if not g[n]:result.append(n)\n    return result",
+          "source_file": "graph_algorithms.py",
+          "description": "Compressed formatting, removed whitespace, shortened names"
+        }
+      },
+      {
+        "id": 6,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 6,
+          "label": "plagiarized",
+          "transformation": "loop_style_change",
+          "query_code": "def breadth_first_search(graph, start_node):\n    visited_set = {start_node}\n    queue = deque([start_node])\n    print(start_node)\n    while len(queue) > 0:\n        current = queue.popleft()\n        for neighbor in graph[current]:\n            if neighbor not in visited_set:\n                visited_set.add(neighbor)\n                queue.append(neighbor)\n                print(neighbor)",
+          "source_file": "graph_algorithms.py",
+          "description": "Changed while condition style, renamed variables (u->current, v->neighbor)"
+        }
+      },
+      {
+        "id": 7,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 7,
+          "label": "plagiarized",
+          "transformation": "combined_transformations",
+          "query_code": "def compound_calc(principal_amt, annual_rate, periods):\n    if periods <= 0:\n        raise ValueError(\"periods must be > 0\")\n    if annual_rate < 0:\n        raise ValueError(\"annual_rate must be >= 0\")\n    if principal_amt <= 0:\n        raise ValueError(\"principal_amt must be > 0\")\n    return principal_amt * ((1 + annual_rate) ** periods - 1)",
+          "source_file": "financial_calculations.py",
+          "description": "Multiple transformations: renamed all parameters, removed docstring, simplified"
+        }
+      },
+      {
+        "id": 8,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 8,
+          "label": "plagiarized",
+          "transformation": "class_method_extraction",
+          "query_code": "def make_disjoint_set(parent_dict, rank_dict, element):\n    if element in parent_dict:\n        return find_set(parent_dict, element)\n    parent_dict[element] = element\n    rank_dict[element] = 0\n    return element\n\ndef find_set(parent_dict, element):\n    if element not in parent_dict:\n        return make_disjoint_set(parent_dict, {}, element)\n    if element != parent_dict[element]:\n        parent_dict[element] = find_set(parent_dict, parent_dict[element])\n    return parent_dict[element]",
+          "source_file": "graph_mst.py",
+          "description": "Extracted UnionFind class methods as standalone functions"
+        }
+      },
+      {
+        "id": 9,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 9,
+          "label": "plagiarized",
+          "transformation": "constant_inlining",
+          "query_code": "class SnakeGame:\n    def __init__(self):\n        self.segments = []\n        self.create_snake()\n        self.head = self.segments[0]\n\n    def create_snake(self):\n        for pos in [(0, 0), (-20, 0), (-40, 0)]:\n            self.add_segment(pos)\n        \n    def add_segment(self, position):\n        seg = Turtle(shape='square')\n        seg.color('white')\n        seg.penup()\n        seg.goto(position)\n        self.segments.append(seg)",
+          "source_file": "snake_game.py",
+          "description": "Inlined STARTING_POSITION constant, renamed all_turtles to segments"
+        }
+      },
+      {
+        "id": 10,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 10,
+          "label": "plagiarized",
+          "transformation": "exception_message_change",
+          "query_code": "def apr_calc(principal, rate, years):\n    if years <= 0:\n        raise ValueError(\"years parameter must be positive\")\n    if rate < 0:\n        raise ValueError(\"rate parameter cannot be negative\")\n    if principal <= 0:\n        raise ValueError(\"principal parameter must be positive\")\n    return compound_interest(principal, rate / 365, years * 365)",
+          "source_file": "financial_calculations.py",
+          "description": "Changed exception messages, renamed parameters, kept logic"
+        }
+      },
+      {
+        "id": 11,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 11,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def calculate_fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return calculate_fibonacci(n-1) + calculate_fibonacci(n-2)",
+          "source_file": "none",
+          "description": "Completely different algorithm - recursive fibonacci"
+        }
+      },
+      {
+        "id": 12,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 12,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def bubble_sort(arr):\n    n = len(arr)\n    for i in range(n):\n        swapped = False\n        for j in range(0, n-i-1):\n            if arr[j] > arr[j+1]:\n                arr[j], arr[j+1] = arr[j+1], arr[j]\n                swapped = True\n        if not swapped:\n            break\n    return arr",
+          "source_file": "none",
+          "description": "Different algorithm - bubble sort (not in reference corpus)"
+        }
+      },
+      {
+        "id": 13,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 13,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def binary_search(arr, target):\n    left, right = 0, len(arr) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1",
+          "source_file": "none",
+          "description": "Different algorithm - binary search (not in reference corpus)"
+        }
+      },
+      {
+        "id": 14,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 14,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "class Stack:\n    def __init__(self):\n        self.items = []\n    \n    def push(self, item):\n        self.items.append(item)\n    \n    def pop(self):\n        if not self.is_empty():\n            return self.items.pop()\n        return None\n    \n    def is_empty(self):\n        return len(self.items) == 0",
+          "source_file": "none",
+          "description": "Different data structure - stack implementation"
+        }
+      },
+      {
+        "id": 15,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 15,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def merge_sort(arr):\n    if len(arr) <= 1:\n        return arr\n    mid = len(arr) // 2\n    left = merge_sort(arr[:mid])\n    right = merge_sort(arr[mid:])\n    return merge(left, right)\n\ndef merge(left, right):\n    result = []\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            result.append(left[i])\n            i += 1\n        else:\n            result.append(right[j])\n            j += 1\n    result.extend(left[i:])\n    result.extend(right[j:])\n    return result",
+          "source_file": "none",
+          "description": "Different sorting algorithm - merge sort"
+        }
+      },
+      {
+        "id": 16,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 16,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def calculate_median(numbers):\n    sorted_nums = sorted(numbers)\n    n = len(sorted_nums)\n    if n % 2 == 0:\n        return (sorted_nums[n//2 - 1] + sorted_nums[n//2]) / 2\n    else:\n        return sorted_nums[n//2]",
+          "source_file": "none",
+          "description": "Different statistical function - median calculation"
+        }
+      },
+      {
+        "id": 17,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 17,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "class LinkedListNode:\n    def __init__(self, data):\n        self.data = data\n        self.next = None\n\nclass LinkedList:\n    def __init__(self):\n        self.head = None\n    \n    def insert_at_beginning(self, data):\n        new_node = LinkedListNode(data)\n        new_node.next = self.head\n        self.head = new_node",
+          "source_file": "none",
+          "description": "Different data structure - linked list"
+        }
+      },
+      {
+        "id": 18,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 18,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def matrix_multiply(A, B):\n    rows_A, cols_A = len(A), len(A[0])\n    rows_B, cols_B = len(B), len(B[0])\n    if cols_A != rows_B:\n        return None\n    result = [[0 for _ in range(cols_B)] for _ in range(rows_A)]\n    for i in range(rows_A):\n        for j in range(cols_B):\n            for k in range(cols_A):\n                result[i][j] += A[i][k] * B[k][j]\n    return result",
+          "source_file": "none",
+          "description": "Different mathematical operation - matrix multiplication"
+        }
+      },
+      {
+        "id": 19,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 19,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def is_palindrome(s):\n    cleaned = ''.join(c.lower() for c in s if c.isalnum())\n    return cleaned == cleaned[::-1]",
+          "source_file": "none",
+          "description": "Different string algorithm - palindrome check"
+        }
+      },
+      {
+        "id": 20,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 20,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def prime_factors(n):\n    factors = []\n    d = 2\n    while d * d <= n:\n        while n % d == 0:\n            factors.append(d)\n            n //= d\n        d += 1\n    if n > 1:\n        factors.append(n)\n    return factors",
+          "source_file": "none",
+          "description": "Different mathematical algorithm - prime factorization"
+        }
+      },
+      {
+        "id": 21,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 21,
+          "label": "plagiarized",
+          "transformation": "data_structure_change",
+          "query_code": "from collections import deque\n\ndef bfs_search(adj_list, start):\n    seen = set([start])\n    q = deque()\n    q.append(start)\n    print(start)\n    while q:\n        node = q.popleft()\n        for adjacent in adj_list[node]:\n            if adjacent not in seen:\n                seen.add(adjacent)\n                q.append(adjacent)\n                print(adjacent)",
+          "source_file": "graph_algorithms.py",
+          "description": "Changed variable names and formatting, same BFS logic"
+        }
+      },
+      {
+        "id": 22,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 22,
+          "label": "plagiarized",
+          "transformation": "error_handling_modification",
+          "query_code": "def simple_int_calc(p, rate, days):\n    if not (days > 0):\n        raise ValueError(\"days_between_payments must be > 0\")\n    if not (rate >= 0):\n        raise ValueError(\"daily_interest_rate must be >= 0\")\n    if not (p > 0):\n        raise ValueError(\"principal must be > 0\")\n    result = p * rate * days\n    return result",
+          "source_file": "financial_calculations.py",
+          "description": "Changed condition style, added intermediate variable"
+        }
+      },
+      {
+        "id": 23,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 23,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    pivot = arr[len(arr) // 2]\n    left = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n    return quicksort(left) + middle + quicksort(right)",
+          "source_file": "none",
+          "description": "Different sorting algorithm - quicksort"
+        }
+      },
+      {
+        "id": 24,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 24,
+          "label": "plagiarized",
+          "transformation": "function_decomposition",
+          "query_code": "def compute_euclidean_distance(point_a, point_b):\n    x_diff = point_a[0] - point_b[0]\n    y_diff = point_a[1] - point_b[1]\n    squared_sum = (x_diff ** 2) + (y_diff ** 2)\n    return squared_sum ** 0.5",
+          "source_file": "ant_colony_tsp.py",
+          "description": "Broke down distance calculation into steps"
+        }
+      },
+      {
+        "id": 25,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 25,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def longest_common_subsequence(str1, str2):\n    m, n = len(str1), len(str2)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if str1[i-1] == str2[j-1]:\n                dp[i][j] = dp[i-1][j-1] + 1\n            else:\n                dp[i][j] = max(dp[i-1][j], dp[i][j-1])\n    return dp[m][n]",
+          "source_file": "none",
+          "description": "Different algorithm - LCS dynamic programming"
+        }
+      },
+      {
+        "id": 26,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 26,
+          "label": "plagiarized",
+          "transformation": "logic_inversion",
+          "query_code": "def locate_isolated_nodes(graph_dict):\n    isolated_list = []\n    for vertex in graph_dict:\n        if len(graph_dict[vertex]) == 0:\n            isolated_list.append(vertex)\n    return isolated_list",
+          "source_file": "graph_algorithms.py",
+          "description": "Changed condition from 'not graph[node]' to 'len == 0'"
+        }
+      },
+      {
+        "id": 27,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 27,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def knapsack_01(weights, values, capacity):\n    n = len(weights)\n    dp = [[0 for _ in range(capacity + 1)] for _ in range(n + 1)]\n    for i in range(1, n + 1):\n        for w in range(1, capacity + 1):\n            if weights[i-1] <= w:\n                dp[i][w] = max(values[i-1] + dp[i-1][w-weights[i-1]], dp[i-1][w])\n            else:\n                dp[i][w] = dp[i-1][w]\n    return dp[n][capacity]",
+          "source_file": "none",
+          "description": "Different algorithm - 0/1 knapsack problem"
+        }
+      },
+      {
+        "id": 28,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 28,
+          "label": "plagiarized",
+          "transformation": "return_style_change",
+          "query_code": "def calc_compound_interest(principal, annual_rate, periods):\n    if periods <= 0:\n        raise ValueError(\"number_of_compounding_periods must be > 0\")\n    if annual_rate < 0:\n        raise ValueError(\"nominal_annual_interest_rate_percentage must be >= 0\")\n    if principal <= 0:\n        raise ValueError(\"principal must be > 0\")\n    interest = principal * ((1 + annual_rate) ** periods - 1)\n    return interest",
+          "source_file": "financial_calculations.py",
+          "description": "Added intermediate variable before return"
+        }
+      },
+      {
+        "id": 29,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 29,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def dijkstra_shortest_path(graph, start):\n    import heapq\n    distances = {node: float('inf') for node in graph}\n    distances[start] = 0\n    pq = [(0, start)]\n    \n    while pq:\n        current_dist, current = heapq.heappop(pq)\n        if current_dist > distances[current]:\n            continue\n        for neighbor, weight in graph[current]:\n            distance = current_dist + weight\n            if distance < distances[neighbor]:\n                distances[neighbor] = distance\n                heapq.heappush(pq, (distance, neighbor))\n    return distances",
+          "source_file": "none",
+          "description": "Different shortest path implementation using heap"
+        }
+      },
+      {
+        "id": 30,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 30,
+          "label": "plagiarized",
+          "transformation": "comprehension_to_loop",
+          "query_code": "def get_isolated_nodes(g):\n    result = []\n    for node_key in g:\n        if not g[node_key]:\n            result.append(node_key)\n    return result",
+          "source_file": "graph_algorithms.py",
+          "description": "Same logic as find_isolated_nodes, slight naming change"
+        }
+      },
+      {
+        "id": 31,
+        "expected": 0,
+        "pred": 1,
+        "meta": {
+          "id": 31,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def count_inversions(arr):\n    if len(arr) <= 1:\n        return arr, 0\n    mid = len(arr) // 2\n    left, left_inv = count_inversions(arr[:mid])\n    right, right_inv = count_inversions(arr[mid:])\n    merged, split_inv = merge_and_count(left, right)\n    return merged, left_inv + right_inv + split_inv\n\ndef merge_and_count(left, right):\n    result, inversions = [], 0\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            result.append(left[i])\n            i += 1\n        else:\n            result.append(right[j])\n            inversions += len(left) - i\n            j += 1\n    result.extend(left[i:])\n    result.extend(right[j:])\n    return result, inversions",
+          "source_file": "none",
+          "description": "Different algorithm - counting inversions"
+        }
+      },
+      {
+        "id": 32,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 32,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def levenshtein_distance(s1, s2):\n    m, n = len(s1), len(s2)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m + 1):\n        dp[i][0] = i\n    for j in range(n + 1):\n        dp[0][j] = j\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if s1[i-1] == s2[j-1]:\n                dp[i][j] = dp[i-1][j-1]\n            else:\n                dp[i][j] = 1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])\n    return dp[m][n]",
+          "source_file": "none",
+          "description": "Different algorithm - edit distance"
+        }
+      }
+    ]
+  },
+  "0.8": {
+    "method": "hybrid_0.8",
+    "precision": 0.75,
+    "recall": 0.1875,
+    "accuracy": 0.5625,
+    "f1": 0.3,
+    "n_cases": 32,
+    "raw_results": [
+      {
+        "id": 1,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 1,
+          "label": "plagiarized",
+          "transformation": "variable_renaming",
+          "query_code": "def calc_distance(p1, p2):\n    return (((p1[0] - p2[0]) ** 2) + ((p1[1] - p2[1]) ** 2)) ** 0.5",
+          "source_file": "ant_colony_tsp.py",
+          "description": "Variable names changed from city1/city2 to p1/p2"
+        }
+      },
+      {
+        "id": 2,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 2,
+          "label": "plagiarized",
+          "transformation": "comment_removal_and_renaming",
+          "query_code": "def si(p, rate, days):\n    if days <= 0:\n        raise ValueError(\"days must be > 0\")\n    if rate < 0:\n        raise ValueError(\"rate must be >= 0\")\n    if p <= 0:\n        raise ValueError(\"p must be > 0\")\n    return p * rate * days",
+          "source_file": "financial_calculations.py",
+          "description": "Removed docstrings, renamed parameters, kept logic identical"
+        }
+      },
+      {
+        "id": 3,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 3,
+          "label": "plagiarized",
+          "transformation": "minor_refactoring",
+          "query_code": "def depth_first_search(graph, start):\n    visited = {start}\n    stack = [start]\n    print(start)\n    while stack:\n        found = False\n        for node in graph[stack[-1]]:\n            if node not in visited:\n                stack.append(node)\n                visited.add(node)\n                found = True\n                print(node)\n                break\n        if not found:\n            stack.pop()",
+          "source_file": "graph_algorithms.py",
+          "description": "Renamed variables (vis->visited, _s->stack, flag->found, i->node)"
+        }
+      },
+      {
+        "id": 4,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 4,
+          "label": "plagiarized",
+          "transformation": "structure_reordering",
+          "query_code": "def wage_calculation(hrs, rate, threshold=40):\n    assert isinstance(hrs, (float, int)), \"hrs must be numeric\"\n    assert isinstance(rate, (float, int)), \"rate must be numeric\"\n    assert isinstance(threshold, (float, int)), \"threshold must be numeric\"\n    \n    base_pay = hrs * rate\n    overtime_hrs = max(0, hrs - threshold)\n    overtime_pay = overtime_hrs * rate / 2\n    return base_pay + overtime_pay",
+          "source_file": "pay_calculator.py",
+          "description": "Reordered parameter names, changed variable names, kept calculation logic"
+        }
+      },
+      {
+        "id": 5,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 5,
+          "label": "plagiarized",
+          "transformation": "whitespace_and_formatting",
+          "query_code": "def find_isolated(g):\n    result=[]\n    for n in g:\n        if not g[n]:result.append(n)\n    return result",
+          "source_file": "graph_algorithms.py",
+          "description": "Compressed formatting, removed whitespace, shortened names"
+        }
+      },
+      {
+        "id": 6,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 6,
+          "label": "plagiarized",
+          "transformation": "loop_style_change",
+          "query_code": "def breadth_first_search(graph, start_node):\n    visited_set = {start_node}\n    queue = deque([start_node])\n    print(start_node)\n    while len(queue) > 0:\n        current = queue.popleft()\n        for neighbor in graph[current]:\n            if neighbor not in visited_set:\n                visited_set.add(neighbor)\n                queue.append(neighbor)\n                print(neighbor)",
+          "source_file": "graph_algorithms.py",
+          "description": "Changed while condition style, renamed variables (u->current, v->neighbor)"
+        }
+      },
+      {
+        "id": 7,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 7,
+          "label": "plagiarized",
+          "transformation": "combined_transformations",
+          "query_code": "def compound_calc(principal_amt, annual_rate, periods):\n    if periods <= 0:\n        raise ValueError(\"periods must be > 0\")\n    if annual_rate < 0:\n        raise ValueError(\"annual_rate must be >= 0\")\n    if principal_amt <= 0:\n        raise ValueError(\"principal_amt must be > 0\")\n    return principal_amt * ((1 + annual_rate) ** periods - 1)",
+          "source_file": "financial_calculations.py",
+          "description": "Multiple transformations: renamed all parameters, removed docstring, simplified"
+        }
+      },
+      {
+        "id": 8,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 8,
+          "label": "plagiarized",
+          "transformation": "class_method_extraction",
+          "query_code": "def make_disjoint_set(parent_dict, rank_dict, element):\n    if element in parent_dict:\n        return find_set(parent_dict, element)\n    parent_dict[element] = element\n    rank_dict[element] = 0\n    return element\n\ndef find_set(parent_dict, element):\n    if element not in parent_dict:\n        return make_disjoint_set(parent_dict, {}, element)\n    if element != parent_dict[element]:\n        parent_dict[element] = find_set(parent_dict, parent_dict[element])\n    return parent_dict[element]",
+          "source_file": "graph_mst.py",
+          "description": "Extracted UnionFind class methods as standalone functions"
+        }
+      },
+      {
+        "id": 9,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 9,
+          "label": "plagiarized",
+          "transformation": "constant_inlining",
+          "query_code": "class SnakeGame:\n    def __init__(self):\n        self.segments = []\n        self.create_snake()\n        self.head = self.segments[0]\n\n    def create_snake(self):\n        for pos in [(0, 0), (-20, 0), (-40, 0)]:\n            self.add_segment(pos)\n        \n    def add_segment(self, position):\n        seg = Turtle(shape='square')\n        seg.color('white')\n        seg.penup()\n        seg.goto(position)\n        self.segments.append(seg)",
+          "source_file": "snake_game.py",
+          "description": "Inlined STARTING_POSITION constant, renamed all_turtles to segments"
+        }
+      },
+      {
+        "id": 10,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 10,
+          "label": "plagiarized",
+          "transformation": "exception_message_change",
+          "query_code": "def apr_calc(principal, rate, years):\n    if years <= 0:\n        raise ValueError(\"years parameter must be positive\")\n    if rate < 0:\n        raise ValueError(\"rate parameter cannot be negative\")\n    if principal <= 0:\n        raise ValueError(\"principal parameter must be positive\")\n    return compound_interest(principal, rate / 365, years * 365)",
+          "source_file": "financial_calculations.py",
+          "description": "Changed exception messages, renamed parameters, kept logic"
+        }
+      },
+      {
+        "id": 11,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 11,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def calculate_fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return calculate_fibonacci(n-1) + calculate_fibonacci(n-2)",
+          "source_file": "none",
+          "description": "Completely different algorithm - recursive fibonacci"
+        }
+      },
+      {
+        "id": 12,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 12,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def bubble_sort(arr):\n    n = len(arr)\n    for i in range(n):\n        swapped = False\n        for j in range(0, n-i-1):\n            if arr[j] > arr[j+1]:\n                arr[j], arr[j+1] = arr[j+1], arr[j]\n                swapped = True\n        if not swapped:\n            break\n    return arr",
+          "source_file": "none",
+          "description": "Different algorithm - bubble sort (not in reference corpus)"
+        }
+      },
+      {
+        "id": 13,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 13,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def binary_search(arr, target):\n    left, right = 0, len(arr) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1",
+          "source_file": "none",
+          "description": "Different algorithm - binary search (not in reference corpus)"
+        }
+      },
+      {
+        "id": 14,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 14,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "class Stack:\n    def __init__(self):\n        self.items = []\n    \n    def push(self, item):\n        self.items.append(item)\n    \n    def pop(self):\n        if not self.is_empty():\n            return self.items.pop()\n        return None\n    \n    def is_empty(self):\n        return len(self.items) == 0",
+          "source_file": "none",
+          "description": "Different data structure - stack implementation"
+        }
+      },
+      {
+        "id": 15,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 15,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def merge_sort(arr):\n    if len(arr) <= 1:\n        return arr\n    mid = len(arr) // 2\n    left = merge_sort(arr[:mid])\n    right = merge_sort(arr[mid:])\n    return merge(left, right)\n\ndef merge(left, right):\n    result = []\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            result.append(left[i])\n            i += 1\n        else:\n            result.append(right[j])\n            j += 1\n    result.extend(left[i:])\n    result.extend(right[j:])\n    return result",
+          "source_file": "none",
+          "description": "Different sorting algorithm - merge sort"
+        }
+      },
+      {
+        "id": 16,
+        "expected": 0,
+        "pred": 1,
+        "meta": {
+          "id": 16,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def calculate_median(numbers):\n    sorted_nums = sorted(numbers)\n    n = len(sorted_nums)\n    if n % 2 == 0:\n        return (sorted_nums[n//2 - 1] + sorted_nums[n//2]) / 2\n    else:\n        return sorted_nums[n//2]",
+          "source_file": "none",
+          "description": "Different statistical function - median calculation"
+        }
+      },
+      {
+        "id": 17,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 17,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "class LinkedListNode:\n    def __init__(self, data):\n        self.data = data\n        self.next = None\n\nclass LinkedList:\n    def __init__(self):\n        self.head = None\n    \n    def insert_at_beginning(self, data):\n        new_node = LinkedListNode(data)\n        new_node.next = self.head\n        self.head = new_node",
+          "source_file": "none",
+          "description": "Different data structure - linked list"
+        }
+      },
+      {
+        "id": 18,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 18,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def matrix_multiply(A, B):\n    rows_A, cols_A = len(A), len(A[0])\n    rows_B, cols_B = len(B), len(B[0])\n    if cols_A != rows_B:\n        return None\n    result = [[0 for _ in range(cols_B)] for _ in range(rows_A)]\n    for i in range(rows_A):\n        for j in range(cols_B):\n            for k in range(cols_A):\n                result[i][j] += A[i][k] * B[k][j]\n    return result",
+          "source_file": "none",
+          "description": "Different mathematical operation - matrix multiplication"
+        }
+      },
+      {
+        "id": 19,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 19,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def is_palindrome(s):\n    cleaned = ''.join(c.lower() for c in s if c.isalnum())\n    return cleaned == cleaned[::-1]",
+          "source_file": "none",
+          "description": "Different string algorithm - palindrome check"
+        }
+      },
+      {
+        "id": 20,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 20,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def prime_factors(n):\n    factors = []\n    d = 2\n    while d * d <= n:\n        while n % d == 0:\n            factors.append(d)\n            n //= d\n        d += 1\n    if n > 1:\n        factors.append(n)\n    return factors",
+          "source_file": "none",
+          "description": "Different mathematical algorithm - prime factorization"
+        }
+      },
+      {
+        "id": 21,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 21,
+          "label": "plagiarized",
+          "transformation": "data_structure_change",
+          "query_code": "from collections import deque\n\ndef bfs_search(adj_list, start):\n    seen = set([start])\n    q = deque()\n    q.append(start)\n    print(start)\n    while q:\n        node = q.popleft()\n        for adjacent in adj_list[node]:\n            if adjacent not in seen:\n                seen.add(adjacent)\n                q.append(adjacent)\n                print(adjacent)",
+          "source_file": "graph_algorithms.py",
+          "description": "Changed variable names and formatting, same BFS logic"
+        }
+      },
+      {
+        "id": 22,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 22,
+          "label": "plagiarized",
+          "transformation": "error_handling_modification",
+          "query_code": "def simple_int_calc(p, rate, days):\n    if not (days > 0):\n        raise ValueError(\"days_between_payments must be > 0\")\n    if not (rate >= 0):\n        raise ValueError(\"daily_interest_rate must be >= 0\")\n    if not (p > 0):\n        raise ValueError(\"principal must be > 0\")\n    result = p * rate * days\n    return result",
+          "source_file": "financial_calculations.py",
+          "description": "Changed condition style, added intermediate variable"
+        }
+      },
+      {
+        "id": 23,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 23,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    pivot = arr[len(arr) // 2]\n    left = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n    return quicksort(left) + middle + quicksort(right)",
+          "source_file": "none",
+          "description": "Different sorting algorithm - quicksort"
+        }
+      },
+      {
+        "id": 24,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 24,
+          "label": "plagiarized",
+          "transformation": "function_decomposition",
+          "query_code": "def compute_euclidean_distance(point_a, point_b):\n    x_diff = point_a[0] - point_b[0]\n    y_diff = point_a[1] - point_b[1]\n    squared_sum = (x_diff ** 2) + (y_diff ** 2)\n    return squared_sum ** 0.5",
+          "source_file": "ant_colony_tsp.py",
+          "description": "Broke down distance calculation into steps"
+        }
+      },
+      {
+        "id": 25,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 25,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def longest_common_subsequence(str1, str2):\n    m, n = len(str1), len(str2)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if str1[i-1] == str2[j-1]:\n                dp[i][j] = dp[i-1][j-1] + 1\n            else:\n                dp[i][j] = max(dp[i-1][j], dp[i][j-1])\n    return dp[m][n]",
+          "source_file": "none",
+          "description": "Different algorithm - LCS dynamic programming"
+        }
+      },
+      {
+        "id": 26,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 26,
+          "label": "plagiarized",
+          "transformation": "logic_inversion",
+          "query_code": "def locate_isolated_nodes(graph_dict):\n    isolated_list = []\n    for vertex in graph_dict:\n        if len(graph_dict[vertex]) == 0:\n            isolated_list.append(vertex)\n    return isolated_list",
+          "source_file": "graph_algorithms.py",
+          "description": "Changed condition from 'not graph[node]' to 'len == 0'"
+        }
+      },
+      {
+        "id": 27,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 27,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def knapsack_01(weights, values, capacity):\n    n = len(weights)\n    dp = [[0 for _ in range(capacity + 1)] for _ in range(n + 1)]\n    for i in range(1, n + 1):\n        for w in range(1, capacity + 1):\n            if weights[i-1] <= w:\n                dp[i][w] = max(values[i-1] + dp[i-1][w-weights[i-1]], dp[i-1][w])\n            else:\n                dp[i][w] = dp[i-1][w]\n    return dp[n][capacity]",
+          "source_file": "none",
+          "description": "Different algorithm - 0/1 knapsack problem"
+        }
+      },
+      {
+        "id": 28,
+        "expected": 1,
+        "pred": 1,
+        "meta": {
+          "id": 28,
+          "label": "plagiarized",
+          "transformation": "return_style_change",
+          "query_code": "def calc_compound_interest(principal, annual_rate, periods):\n    if periods <= 0:\n        raise ValueError(\"number_of_compounding_periods must be > 0\")\n    if annual_rate < 0:\n        raise ValueError(\"nominal_annual_interest_rate_percentage must be >= 0\")\n    if principal <= 0:\n        raise ValueError(\"principal must be > 0\")\n    interest = principal * ((1 + annual_rate) ** periods - 1)\n    return interest",
+          "source_file": "financial_calculations.py",
+          "description": "Added intermediate variable before return"
+        }
+      },
+      {
+        "id": 29,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 29,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def dijkstra_shortest_path(graph, start):\n    import heapq\n    distances = {node: float('inf') for node in graph}\n    distances[start] = 0\n    pq = [(0, start)]\n    \n    while pq:\n        current_dist, current = heapq.heappop(pq)\n        if current_dist > distances[current]:\n            continue\n        for neighbor, weight in graph[current]:\n            distance = current_dist + weight\n            if distance < distances[neighbor]:\n                distances[neighbor] = distance\n                heapq.heappush(pq, (distance, neighbor))\n    return distances",
+          "source_file": "none",
+          "description": "Different shortest path implementation using heap"
+        }
+      },
+      {
+        "id": 30,
+        "expected": 1,
+        "pred": 0,
+        "meta": {
+          "id": 30,
+          "label": "plagiarized",
+          "transformation": "comprehension_to_loop",
+          "query_code": "def get_isolated_nodes(g):\n    result = []\n    for node_key in g:\n        if not g[node_key]:\n            result.append(node_key)\n    return result",
+          "source_file": "graph_algorithms.py",
+          "description": "Same logic as find_isolated_nodes, slight naming change"
+        }
+      },
+      {
+        "id": 31,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 31,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def count_inversions(arr):\n    if len(arr) <= 1:\n        return arr, 0\n    mid = len(arr) // 2\n    left, left_inv = count_inversions(arr[:mid])\n    right, right_inv = count_inversions(arr[mid:])\n    merged, split_inv = merge_and_count(left, right)\n    return merged, left_inv + right_inv + split_inv\n\ndef merge_and_count(left, right):\n    result, inversions = [], 0\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            result.append(left[i])\n            i += 1\n        else:\n            result.append(right[j])\n            inversions += len(left) - i\n            j += 1\n    result.extend(left[i:])\n    result.extend(right[j:])\n    return result, inversions",
+          "source_file": "none",
+          "description": "Different algorithm - counting inversions"
+        }
+      },
+      {
+        "id": 32,
+        "expected": 0,
+        "pred": 0,
+        "meta": {
+          "id": 32,
+          "label": "original",
+          "transformation": "none",
+          "query_code": "def levenshtein_distance(s1, s2):\n    m, n = len(s1), len(s2)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m + 1):\n        dp[i][0] = i\n    for j in range(n + 1):\n        dp[0][j] = j\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if s1[i-1] == s2[j-1]:\n                dp[i][j] = dp[i-1][j-1]\n            else:\n                dp[i][j] = 1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])\n    return dp[m][n]",
+          "source_file": "none",
+          "description": "Different algorithm - edit distance"
+        }
+      }
+    ]
+  }
+}
